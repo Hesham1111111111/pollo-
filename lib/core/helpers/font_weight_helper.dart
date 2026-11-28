@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class FontWeightHelper {
-  FontWeightHelper._();
   static const FontWeight thin = FontWeight.w100;
   static const FontWeight extraLight = FontWeight.w200;
   static const FontWeight light = FontWeight.w300;
@@ -11,5 +10,4 @@ class FontWeightHelper {
   static const FontWeight bold = FontWeight.w700;
   static const FontWeight extraBold = FontWeight.w800;
   static const FontWeight black = FontWeight.w900;
-  
 }

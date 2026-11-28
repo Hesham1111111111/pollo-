@@ -11,10 +11,12 @@ class AppFunctions {
       final List<String> parts = token.split('.');
       if (parts.length != 3) return true;
 
-      final payload = json.decode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))));
+      final payload = json
+          .decode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))));
 
       final exp = payload['exp'];
-      final DateTime expiryDate = DateTime.fromMillisecondsSinceEpoch(exp * 1000);
+      final DateTime expiryDate =
+          DateTime.fromMillisecondsSinceEpoch(exp * 1000);
 
       return DateTime.now().isAfter(expiryDate);
     } catch (e) {

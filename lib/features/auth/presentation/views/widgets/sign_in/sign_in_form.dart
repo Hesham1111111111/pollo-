@@ -39,7 +39,6 @@ class _SignInFormState extends State<SignInForm> {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AuthCubit>();
-
     return Form(
       key: _formKey,
       child: Column(

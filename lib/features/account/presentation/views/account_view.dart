@@ -12,36 +12,31 @@ class AccountView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  BlocProvider(
+    return BlocProvider(
         create: (context) => getIt.get<AccountCubit>()..getMerchant(),
-        child:Column(
-      children: [
-        BlocBuilder<AccountCubit, AccountState>(
-          builder: (context, state) {
-            return state.getMerchantState.when(
-              initial: () => const SizedBox(),
-
-              loading: () => const Center(
-                child: CircularProgressIndicator(),
-              ),
-
-              success: (merchant) {
-                return ProfileHeader(
-                  merchant: merchant as dynamic,
+        child: Column(
+          children: [
+            BlocBuilder<AccountCubit, AccountState>(
+              builder: (context, state) {
+                return state.getMerchantState.when(
+                  initial: () => const SizedBox(),
+                  loading: () => const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                  success: (merchant) {
+                    return ProfileHeader(
+                      merchant: merchant as dynamic,
+                    );
+                  },
+                  error: (message) => Center(
+                    child: Text(message),
+                  ),
                 );
               },
-
-              error: (message) => Center(
-                child: Text(message),
-              ),
-            );
-          },
-        ),
-
-        const SizedBox(height: 16),
-
-        const ProfileSettingsListView(),
-      ],
-    ))
+            ),
+            const SizedBox(height: 16),
+            const ProfileSettingsListView(),
+          ],
+        ));
   }
 }

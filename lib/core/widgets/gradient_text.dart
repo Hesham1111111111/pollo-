@@ -34,7 +34,8 @@ class GradientText extends StatelessWidget {
     );
 
     return ShaderMask(
-      shaderCallback: (bounds) => activeGradient.createShader(Rect.fromLTWH(0, 0, bounds.width, bounds.height)),
+      shaderCallback: (bounds) => activeGradient
+          .createShader(Rect.fromLTWH(0, 0, bounds.width, bounds.height)),
       blendMode: BlendMode.srcIn,
       child: Text(
         text,

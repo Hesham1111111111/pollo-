@@ -3,7 +3,6 @@ import 'package:get_it/get_it.dart';
 import 'package:pollo/core/helpers/cubits/app_cubit/app_cubit.dart';
 import 'package:pollo/core/networking/api_services.dart';
 import 'package:pollo/core/networking/dio_factory.dart';
-import 'package:pollo/features/account/data/repo/account_repo.dart';
 import 'package:pollo/features/account/data/repo/account_repo_impl.dart';
 import 'package:pollo/features/account/presentation/manager/account_cubit.dart';
 import 'package:pollo/features/auth/data/repo/auth_repo_impl.dart';
@@ -11,7 +10,6 @@ import 'package:pollo/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:pollo/features/bottom_nav/presentation/manager/bottom_nav_cubit.dart';
 import 'package:pollo/features/drawer_pages/presentation/manager/drawer_pages_cubit.dart';
 import 'package:pollo/features/home/presentation/manager/home_cubit.dart';
-import 'package:pollo/features/products/data/repo/product_repo.dart';
 import 'package:pollo/features/products/data/repo/product_repo_implt.dart';
 import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
 import 'package:pollo/features/splash_onboarding/presentation/manager/onboarding_cubit.dart';
@@ -29,13 +27,14 @@ Future<void> setupServiceLocator() async {
   getIt.registerSingleton<ApiService>(
     ApiService(getIt.get<Dio>()),
   );
+
+  getIt.registerLazySingleton<ApiClient>(
+        () => ApiClient(getIt.get<ApiService>()),
+  );
   getIt.registerLazySingleton<AccountRepoImpl>(
         () => AccountRepoImpl(getIt.get<ApiClient>()),
   );
 
-  getIt.registerLazySingleton<ApiClient>(
-    () => ApiClient(getIt.get<ApiService>()),
-  );
   // Register application-wide cubits
   getIt.registerFactory<AppCubit>(() => AppCubit());
   // <---------------------------------------------------------------------------->
@@ -61,7 +60,7 @@ Future<void> setupServiceLocator() async {
   getIt.registerLazySingleton<ProductRepoImpl>(
         () => ProductRepoImpl(getIt.get<ApiClient>()),
   );
-  // بعدين الـ Cubits
+  // ب عدين الـ Cubits
   getIt.registerFactory<HomeCubit>(() => HomeCubit(getIt.get<HomeRepoImpl>()));  // <---------------------------------------------------------------------------->
   getIt.registerFactory<AccountCubit>(() => AccountCubit(getIt.get<AccountRepoImpl>()));  // <---------------------------------------------------------------------------->
   // Products

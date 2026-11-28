@@ -19,10 +19,12 @@ class StaggeredAnimationWrapper extends StatefulWidget {
   });
 
   @override
-  State<StaggeredAnimationWrapper> createState() => _StaggeredAnimationWrapperState();
+  State<StaggeredAnimationWrapper> createState() =>
+      _StaggeredAnimationWrapperState();
 }
 
-class _StaggeredAnimationWrapperState extends State<StaggeredAnimationWrapper> with TickerProviderStateMixin {
+class _StaggeredAnimationWrapperState extends State<StaggeredAnimationWrapper>
+    with TickerProviderStateMixin {
   late final List<AnimationController> _controllers = [];
   late final List<Animation<Offset>> _slideAnimations = [];
   late final List<Animation<double>> _fadeAnimations = [];
@@ -37,14 +39,16 @@ class _StaggeredAnimationWrapperState extends State<StaggeredAnimationWrapper> w
         duration: widget.animationDuration,
       );
 
-      final CurvedAnimation curved = CurvedAnimation(parent: controller, curve: Curves.easeOutCubic);
+      final CurvedAnimation curved =
+          CurvedAnimation(parent: controller, curve: Curves.easeOutCubic);
 
       final Animation<Offset> slide = Tween<Offset>(
         begin: Offset(0, widget.slideOffset / 100),
         end: Offset.zero,
       ).animate(curved);
 
-      final Animation<double> fade = Tween<double>(begin: 0.0, end: 1.0).animate(curved);
+      final Animation<double> fade =
+          Tween<double>(begin: 0.0, end: 1.0).animate(curved);
 
       _controllers.add(controller);
       _slideAnimations.add(slide);

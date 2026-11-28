@@ -29,7 +29,8 @@ class AnimationWrapper extends StatefulWidget {
   State<AnimationWrapper> createState() => _AnimationWrapperState();
 }
 
-class _AnimationWrapperState extends State<AnimationWrapper> with SingleTickerProviderStateMixin {
+class _AnimationWrapperState extends State<AnimationWrapper>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<Offset> _slideAnimation;
   late final Animation<double> _fadeAnimation;
@@ -72,7 +73,8 @@ class _AnimationWrapperState extends State<AnimationWrapper> with SingleTickerPr
         break;
     }
 
-    _slideAnimation = Tween<Offset>(begin: beginOffset, end: Offset.zero).animate(CurvedAnimation(parent: _controller, curve: widget.curve));
+    _slideAnimation = Tween<Offset>(begin: beginOffset, end: Offset.zero)
+        .animate(CurvedAnimation(parent: _controller, curve: widget.curve));
 
     // initial fade in after startDelay
     _startTimer = Timer(widget.startDelay, () {
